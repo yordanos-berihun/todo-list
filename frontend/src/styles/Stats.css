@@ -1,0 +1,245 @@
+.stats {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats__title {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5em;
+}
+
+/* Stats Grid */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stats__card {
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.stats__card--total {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.stats__card--active {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.stats__card--completed {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.stats__card--overdue {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+}
+
+.stats__card-value {
+  font-size: 2.5em;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stats__card-label {
+  font-size: 0.9em;
+  opacity: 0.95;
+}
+
+/* Progress Bar */
+.stats__progress {
+  margin-bottom: 25px;
+}
+
+.stats__progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.stats__progress-percentage {
+  color: #4CAF50;
+  font-size: 1.2em;
+}
+
+.stats__progress-bar {
+  height: 25px;
+  background: #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.stats__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Sections */
+.stats__section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.stats__section-title {
+  margin: 0 0 15px 0;
+  color: #555;
+  font-size: 1.1em;
+}
+
+/* Priority List */
+.stats__priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stats__priority-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #f7f7f7;
+  border-radius: 6px;
+}
+
+.stats__priority-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.stats__priority-badge--high {
+  background: #ff5252;
+  color: white;
+}
+
+.stats__priority-badge--medium {
+  background: #ffd04b;
+  color: #333;
+}
+
+.stats__priority-badge--low {
+  background: #26a69a;
+  color: white;
+}
+
+.stats__priority-count {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Category List */
+.stats__category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stats__category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #f7f7f7;
+  border-radius: 6px;
+}
+
+.stats__category-name {
+  color: #555;
+  font-weight: 500;
+}
+
+.stats__category-count {
+  background: #4CAF50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.stats__empty {
+  color: #999;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+
+/* ===== DARK MODE ===== */
+.app-container.dark .stats {
+  background: #2a2a2a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.app-container.dark .stats__title {
+  color: #e0e0e0;
+}
+
+.app-container.dark .stats__progress-header {
+  color: #e0e0e0;
+}
+
+.app-container.dark .stats__progress-bar {
+  background: #1a1a1a;
+}
+
+.app-container.dark .stats__section {
+  border-top-color: #444;
+}
+
+.app-container.dark .stats__section-title {
+  color: #bbb;
+}
+
+.app-container.dark .stats__priority-item,
+.app-container.dark .stats__category-item {
+  background: #1a1a1a;
+}
+
+.app-container.dark .stats__priority-count {
+  color: #e0e0e0;
+}
+
+.app-container.dark .stats__category-name {
+  color: #bbb;
+}
+
+.app-container.dark .stats__empty {
+  color: #666;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .stats__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,40 +1,41 @@
-/* Form container */
 .todo-form {
   margin-bottom: 18px;
   background: #f7f7f7;
-  padding: 12px;
+  padding: 15px;
   border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.todo-form__input,
+.todo-form__date,
+.todo-form__priority,
+.todo-form__category {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  color: #333;
 }
 
 .todo-form__input {
-  padding: 8px;
-  font-size: 1.1em;
+  font-size: 1em;
   width: 44%;
   margin-right: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
 }
 
 .todo-form__date {
-  padding: 8px;
-  font-size: 1.1em;
+  font-size: 1em;
   width: 19%;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  margin-right: 5px;
 }
 
 .todo-form__priority {
-  padding: 8px;
   width: 14%;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  margin-right: 5px;
 }
 
 .todo-form__category {
-  padding: 8px;
   width: 15%;
-  border: 1px solid #ddd;
-  border-radius: 4px;
 }
 
 .todo-form__button {
@@ -50,4 +51,23 @@
 
 .todo-form__button:hover {
   background: #45a049;
+}
+
+/* Dark mode styles */
+.app-container.dark .todo-form {
+  background: #2a2a2a;
+  border-color: #444;
+}
+
+.app-container.dark .todo-form__input,
+.app-container.dark .todo-form__date,
+.app-container.dark .todo-form__priority,
+.app-container.dark .todo-form__category {
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+.app-container.dark .todo-form__input::placeholder {
+  color: #888;
 }

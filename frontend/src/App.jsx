@@ -5,6 +5,7 @@ import { TodoForm } from "./components/TodoForm";
 import { TodoList } from "./components/TodoList";
 import { DarkModeToggle } from "./components/DarkModeToggle";
 
+import {Stats} from "./components/Stats";
 // Possible priorities and categories in your app
 const PRIORITIES = ["Low", "Medium", "High"];
 const CATEGORIES = ["Personal", "School", "Work", "Other"];
@@ -23,7 +24,7 @@ const [darkMode, setDarkMode] = useState(() => {
   return saved ? JSON.parse(saved) : false;
 });
 
-// Add this effect
+//  this effect
 
 
 
@@ -115,9 +116,12 @@ function toggleDarkMode() {
 
   // 11. UI
   return (
-    <div className={`app-container ${darkMode ? "dark" : ""}`}>
-      <h1 className="app-title">Advanced Todo List</h1>
-      <DarkModeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+    <div className={darkMode ? "app-container dark" : "app-container"}>
+      <div className="app-header">
+        <h1 className="app-title">Advanced Todo List</h1>
+        <DarkModeToggle darkMode={darkMode} onToggle={toggleDarkMode} />
+      </div>
+            <Stats todos={todos} />
       <FilterBar
         search={search}
         setSearch={setSearch}

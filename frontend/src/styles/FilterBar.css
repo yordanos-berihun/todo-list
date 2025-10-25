@@ -1,4 +1,3 @@
-/* Filter bar container */
 .filter-bar {
   display: flex;
   margin-bottom: 12px;
@@ -7,15 +6,31 @@
 
 .filter-bar__search {
   flex: 1;
-  padding: 8px;
-  font-size: 1.1em;
+  padding: 10px;
+  font-size: 1em;
   border: 1px solid #ddd;
   border-radius: 4px;
+  background: white;
+  color: #333;
 }
 
 .filter-bar__category-select {
-  padding: 8px;
+  padding: 10px;
   border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 1em;
+  background: white;
+  color: #333;
+}
+
+/* Dark mode styles */
+.app-container.dark .filter-bar__search,
+.app-container.dark .filter-bar__category-select {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+.app-container.dark .filter-bar__search::placeholder {
+  color: #888;
 }
