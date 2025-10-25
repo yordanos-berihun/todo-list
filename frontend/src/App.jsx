@@ -3,6 +3,7 @@ import "./styles/App.css";
 import { FilterBar } from "./components/FilterBar";
 import { TodoForm } from "./components/TodoForm";
 import { TodoList } from "./components/TodoList";
+import { DarkModeToggle } from "./components/DarkModeToggle";
 
 // Possible priorities and categories in your app
 const PRIORITIES = ["Low", "Medium", "High"];
@@ -16,6 +17,15 @@ export default function App() {
     const saved = localStorage.getItem('todos');
     return saved ? JSON.parse(saved) : [];
   });
+  
+const [darkMode, setDarkMode] = useState(() => {
+  const saved = localStorage.getItem('darkMode');
+  return saved ? JSON.parse(saved) : false;
+});
+
+// Add this effect
+
+
 
   // 2. UI state for new/edit todo fields
   const [input, setInput] = useState("");
@@ -32,7 +42,14 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
+useEffect(() => {
+  localStorage.setItem('darkMode', JSON.stringify(darkMode));
+}, [darkMode]);
 
+// Add this function
+function toggleDarkMode() {
+  setDarkMode(!darkMode);
+}
   // 5. Add new todo
   function addTodo() {
     if (!input.trim()) return;
@@ -98,9 +115,9 @@ export default function App() {
 
   // 11. UI
   return (
-    <div className="app-container">
+    <div className={`app-container ${darkMode ? "dark" : ""}`}>
       <h1 className="app-title">Advanced Todo List</h1>
-
+      <DarkModeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
       <FilterBar
         search={search}
         setSearch={setSearch}
@@ -118,8 +135,8 @@ export default function App() {
         setPriority={setPriority}
         category={category}
         setCategory={setCategory}
-        isEditing={editingIdx !== null}
-        onSave={saveEdit}
+        isEditing={editingIdx}
+        onSave={() => saveEdit(editingIdx)}
         onAdd={addTodo}
       />
       {/* List of todos */}
