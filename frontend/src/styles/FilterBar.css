@@ -1,0 +1,21 @@
+/* Filter bar container */
+.filter-bar {
+  display: flex;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.filter-bar__search {
+  flex: 1;
+  padding: 8px;
+  font-size: 1.1em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.filter-bar__category-select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1em;
+}

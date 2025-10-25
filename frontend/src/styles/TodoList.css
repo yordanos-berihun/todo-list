@@ -1,0 +1,11 @@
+/* Todo list container */
+.todo-list {
+  padding: 0;
+  list-style: none;
+}
+
+.todo-list__empty {
+  color: gray;
+  text-align: center;
+  padding: 20px;
+}

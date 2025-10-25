@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
+import "./styles/App.css";
+import { FilterBar } from "./components/FilterBar";
+import { TodoForm } from "./components/TodoForm";
+import { TodoList } from "./components/TodoList";
 
 // Possible priorities and categories in your app
 const PRIORITIES = ["Low", "Medium", "High"];
 const CATEGORIES = ["Personal", "School", "Work", "Other"];
 
-// Color for each priority
-const PRIORITY_COLOR = {
-  Low: "#26a69a",
-  Medium: "#ffd04b",
-  High: "#ff5252"
-};
+
 
 export default function App() {
   // 1. Load todos from localStorage
@@ -99,125 +98,37 @@ export default function App() {
 
   // 11. UI
   return (
-    <div style={{ maxWidth: 650, margin: "3rem auto", fontFamily: "Arial, sans-serif" }}>
-      <h1 style={{ textAlign: "center" }}>Advanced Todo List</h1>
+    <div className="app-container">
+      <h1 className="app-title">Advanced Todo List</h1>
 
-      {/* Search/filter row */}
-      <div style={{ display: "flex", marginBottom: 12, gap: 10 }}>
-        <input
-          type="text"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="Search todos..."
-          style={{ flex: 1, padding: 8, fontSize: "1.1em" }}
-        />
-        <select value={filterCategory} onChange={e => setFilterCategory(e.target.value)}>
-          <option value="">All Categories</option>
-          {CATEGORIES.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-      </div>
-
-      {/* Add/Edit form */}
-      <div style={{ marginBottom: 18, background: "#f7f7f7", padding: 12, borderRadius: 6 }}>
-        <input
-          type="text"
-          value={input}
-          onChange={e => setInput(e.target.value)}
-          placeholder={editingIdx !== null ? "Edit todo..." : "Add todo..."}
-          style={{ padding: 8, fontSize: "1.1em", width:"44%", marginRight:10 }}
-        />
-        <input
-          type="date"
-          value={dueDate}
-          onChange={e => setDueDate(e.target.value)}
-          style={{ padding: 8, fontSize: "1.1em", width:"19%" }}
-        />
-        <select value={priority} onChange={e => setPriority(e.target.value)} style={{ padding:8, width:"14%" }}>
-          {PRIORITIES.map(p => (
-            <option key={p} value={p}>{p}</option>
-          ))}
-        </select>
-        <select value={category} onChange={e => setCategory(e.target.value)} style={{ padding:8, width:"15%" }}>
-          {CATEGORIES.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-        {editingIdx !== null ? (
-          <button onClick={() => saveEdit(editingIdx)} style={{ padding: "8px 18px", marginLeft: 8 }}>Save</button>
-        ) : (
-          <button onClick={addTodo} style={{ padding: "8px 18px", marginLeft: 8 }}>Add</button>
-        )}
-      </div>
-
+      <FilterBar
+        search={search}
+        setSearch={setSearch}
+        filterCategory={filterCategory}
+        setFilterCategory={setFilterCategory}
+      />
+     
+      {/* Todo input form */}
+      <TodoForm
+        input={input}
+        setInput={setInput}
+        dueDate={dueDate}
+        setDueDate={setDueDate}
+        priority={priority}
+        setPriority={setPriority}
+        category={category}
+        setCategory={setCategory}
+        isEditing={editingIdx !== null}
+        onSave={saveEdit}
+        onAdd={addTodo}
+      />
       {/* List of todos */}
-      <ul style={{ padding: 0, listStyle: "none" }}>
-        {filteredTodos.length === 0 && (
-          <li style={{ color: "gray", textAlign: "center" }}>No todos found</li>
-        )}
-        {filteredTodos.map((todo, idx) => {
-          // Check if overdue
-          const isOverdue =
-            todo.dueDate &&
-            !todo.done &&
-            new Date(todo.dueDate) < new Date();
-          return (
-            <li
-              key={idx}
-              style={{
-                background: "#fff",
-                marginBottom: 9,
-                display: "flex",
-                alignItems: "center",
-                padding: 12,
-                borderRadius: 5,
-                boxShadow: "0 1px 3px rgba(0,0,0,0.07)",
-                borderLeft: `9px solid ${PRIORITY_COLOR[todo.priority]}`
-              }}
-            >
-              <span
-                style={{
-                  textDecoration: todo.done ? "line-through" : "none",
-                  flex: 1,
-                  color: todo.done ? "gray" : (isOverdue ? "#ff1744" : "black"),
-                  fontWeight: isOverdue ? "bold" : "normal"
-                }}
-                title={todo.category}
-              >
-                {todo.text} {todo.category ? `[${todo.category}]` : ""}
-                {todo.dueDate &&
-                  <span style={{
-                    fontSize:"0.97em",
-                    color: isOverdue ? "#ff1744" : "#757575",
-                    marginLeft:7
-                  }}>
-                    (Due: {todo.dueDate}{isOverdue && !todo.done ? " 🔴 Overdue!" : ""})
-                  </span>
-                }
-                {todo.priority &&
-                  <span style={{
-                    marginLeft: 12,
-                    color: PRIORITY_COLOR[todo.priority],
-                    fontWeight: "bold"
-                  }}>
-                    {todo.priority}
-                  </span>
-                }
-              </span>
-              <button onClick={() => toggleDone(idx)} style={{ marginLeft: 6 }}>
-                {todo.done ? "Undo" : "Done"}
-              </button>
-              <button onClick={() => editTodo(idx)} style={{ marginLeft: 6 }}>
-                Edit
-              </button>
-              <button onClick={() => removeTodo(idx)} style={{ marginLeft: 6, color: "red" }}>
-                Delete
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+      <TodoList
+        todos={filteredTodos}
+        onToggleDone={toggleDone}
+        onEdit={editTodo}
+        onRemove={removeTodo}
+      />
     </div>
   );
 }
