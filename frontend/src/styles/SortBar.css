@@ -1,0 +1,45 @@
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sort-bar__select {
+  padding: 8px;
+  font-size: 1em;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #333;
+}
+
+.sort-bar__toggle {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #4a90e2;
+  color: white;
+  cursor: pointer;
+  font-size: 0.98em;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.sort-bar__toggle:hover {
+  background: #357abd;
+}
+
+/* Dark mode */
+.app-container.dark .sort-bar__select {
+  background: #20262c;
+  color: #e0e0e0;
+  border-color: #444;
+}
+.app-container.dark .sort-bar__toggle {
+  background: #ff9800;
+  color: #1a1a1a;
+}
+.app-container.dark .sort-bar__toggle:hover {
+  background: #e68900;
+}

@@ -3,6 +3,7 @@ import React from "react";
 const CATEGORIES = ["Personal", "School", "Work", "Other"];
 export function FilterBar({ search, setSearch, filterCategory, setFilterCategory }) {
     return (
+        
         <div className="filter-bar">
             <input
                 type="text"
