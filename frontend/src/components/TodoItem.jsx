@@ -1,12 +1,17 @@
 import React from 'react';
 import "../styles/TodoItem.css";
-export function TodoItem({ todo, onToggleDone, onEdit, onRemove ,idx}) {
-    const isOverdue = todo.dueDate && new Date(todo.dueDate) < new Date() && !todo.completed;
+export function TodoItem({ todo, onToggleDone, onEdit, onRemove ,idx,selectedMode,isSelected,onToggleSelect }) {
+    const isOverdue = todo.dueDate && 
+    new Date(todo.dueDate) < new Date() ;
     const itemClass = `todo-item todo-item--priority-${todo.priority.toLowerCase()}`;
     const textClass = todo.done? "todo-item__text todo-item__text--done" : isOverdue 
     ? "todo-item__text todo-item__text--overdue" : "todo-item__text todo-item__text--normal";
     return (
         <li className={itemClass}>
+            <input type="checkbox" 
+            checked={isSelected} 
+            onChange={() => onToggleSelect(idx)} 
+            className="todo-item--checkbox"/>
             <span className={textClass} 
             title={todo.category}>{todo.text} 
             {todo.category ? `[${todo.category}]` : ""}
@@ -22,16 +27,19 @@ export function TodoItem({ todo, onToggleDone, onEdit, onRemove ,idx}) {
                     {todo.priority}
                 </span>
             )}</span>
-            
-             <button onClick={() => onToggleDone(idx)} className="todo-item__button">
-        {todo.done ? "Undo" : "Done"}
-      </button>
-      <button onClick={() => onEdit(idx)} className="todo-item__button">
-        Edit
-      </button>
-      <button onClick={() => onRemove(idx)} className="todo-item__button todo-item__button--delete">
-        Delete
-      </button>
+            {!selectedMode && (
+              <>
+                <button onClick={() => onToggleDone(idx)} className="todo-item__button">
+                  {todo.done ? "Undo" : "Done"}
+                </button>
+                <button onClick={() => onEdit(idx)} className="todo-item__button">
+                  Edit
+                </button>
+                <button onClick={() => onRemove(idx)} className="todo-item__button todo-item__button--delete">
+                  Delete
+                </button>
+              </>
+            )}
         </li>
     );
 }

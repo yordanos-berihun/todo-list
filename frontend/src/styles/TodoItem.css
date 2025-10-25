@@ -135,3 +135,17 @@
 .app-container.dark .todo-item__button--delete:hover {
   background: #4d1a1a;
 }
+.todo-item__checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+.todo-item__category {
+  margin-left: 12px;
+  font-size: 0.9em;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #e0e0e0;
+  color: #333;
+}

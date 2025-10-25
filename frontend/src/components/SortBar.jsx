@@ -1,7 +1,7 @@
 import React from "react";
 import "../styles/SortBar.css";
 
-export default function SortBar({ sortBy, setSortBy, sortDesc, setSortDesc }) {
+export  function SortBar({ sortBy, setSortBy, sortDesc, setSortDesc }) {
   return (
     <div className="sort-bar">
       <label>Sort by:</label>
