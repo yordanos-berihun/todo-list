@@ -26,6 +26,45 @@
   font-size: 2em;
 }
 
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .app-container {
+    margin: 1rem auto;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .app-title {
+    font-size: 1.5em;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .app-container {
+    margin: 0.5rem;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .app-title {
+    font-size: 1.3em;
+  }
+
+  .app-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+  }
+}
+
 /* ===== DARK MODE ===== */
 .app-container.dark {
   background-color: #1a1a1a;

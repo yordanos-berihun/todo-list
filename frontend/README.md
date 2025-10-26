@@ -1,16 +1,56 @@
-# React + Vite
+# 📝 Advanced Todo List Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, feature-rich todo list application built with React and Vite. Manage your tasks efficiently with priorities, categories, due dates, and advanced filtering options. Includes dark mode, statistics dashboard, and data import/export functionality.
 
-Currently, two official plugins are available:
+![Todo App Banner](https://via.placeholder.com/800x400/667eea/ffffff?text=Advanced+Todo+List)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+### Core Functionality
+- ✅ **Create, Read, Update, Delete (CRUD)** - Full todo management
+- 📝 **Rich Todo Items** - Text, due dates, priorities, and categories
+- ✔️ **Toggle Completion** - Mark tasks as done/undone
+- 🔍 **Search** - Find todos by text
+- 🏷️ **Filter by Category** - Personal, School, Work, Other
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Advanced Features
+- 📊 **Statistics Dashboard** - Visual overview of your tasks
+  - Total, Active, Completed, and Overdue counts
+  - Completion rate progress bar
+  - Priority and category breakdowns
+- 🌙 **Dark Mode** - Eye-friendly theme for night work
+- ⬆️⬇️ **Multi-Criteria Sorting**
+  - By due date
+  - By priority (High → Medium → Low)
+  - By category
+  - Alphabetically (A-Z)
+  - Ascending or descending order
+- ☑️ **Bulk Actions** - Select multiple todos
+  - Mark multiple as done
+  - Mark multiple as undone
+  - Delete multiple todos at once
+- 📥 **Import Todos** - Restore from JSON backup
+- 📤 **Export Todos** - Download as JSON file
+- 🔴 **Overdue Detection** - Visual indicators for past-due tasks
+- 💾 **Auto-Save** - Automatic localStorage persistence
+- 📱 **Responsive Design** - Mobile, tablet, and desktop optimized
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React 18** - UI library
+- **Vite** - Fast build tool and dev server
+- **CSS3** - Modern styling with flexbox and CSS variables
+- **JavaScript (ES6+)** - Arrow functions, destructuring, modules
+- **localStorage API** - Client-side data persistence
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+git clone https://github.com/yor/todo-app.git

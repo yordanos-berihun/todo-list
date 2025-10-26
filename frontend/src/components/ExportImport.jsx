@@ -43,7 +43,7 @@ export default function ExportImport({ todos, setTodos, resetForm }) {
 
   return (
     <div className="export-import-bar">
-      <button onClick={exportTodos} className="export-import-btn">Export Todos</button>
+      <button onClick={exportTodos} className="export-import-btn">download</button>
       <label className="export-import-btn" style={{ cursor: "pointer" }}>
         Import Todos
         <input

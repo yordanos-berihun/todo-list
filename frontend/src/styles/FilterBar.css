@@ -12,6 +12,7 @@
   border-radius: 4px;
   background: white;
   color: #333;
+  min-width: 150px;
 }
 
 .filter-bar__category-select {
@@ -21,6 +22,20 @@
   font-size: 1em;
   background: white;
   color: #333;
+  min-width: 130px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar__search,
+  .filter-bar__category-select {
+    width: 100%;
+    min-width: auto;
+  }
 }
 
 /* Dark mode styles */
