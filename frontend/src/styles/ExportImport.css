@@ -1,0 +1,26 @@
+.export-import-bar {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+.export-import-btn {
+  padding: 10px 18px;
+  background: #ffd04b;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.export-import-btn:hover {
+  background: #ffb300;
+}
+.app-container.dark .export-import-btn {
+  background: #222f4b;
+  color: #f7f7f7;
+}
+.app-container.dark .export-import-btn:hover {
+  background: #4b4bff;
+}

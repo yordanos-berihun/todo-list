@@ -7,6 +7,8 @@ import {TodoList} from "./components/TodoList";
 import {DarkModeToggle} from "./components/DarkModeToggle";
 import {BulkActions} from "./components/BulkActions";
 import {Stats} from "./components/Stats";
+import ExportImport from "./components/ExportImport";
+
 
 const PRIORITIES = ["Low", "Medium", "High"];
 const CATEGORIES = ["Personal", "School", "Work", "Other"];
@@ -214,6 +216,18 @@ export default function App() {
         onBulkDelete={bulkDelete}
         onBulkComplete={bulkComplete}
         onBulkUncomplete={bulkUncomplete}
+      />
+      <ExportImport
+        todos={todos}
+        setTodos={setTodos}
+        resetForm={() => {
+          setInput("");
+          setDueDate("");
+          setPriority(PRIORITIES[1]);
+          setCategory(CATEGORIES[0]);
+        }}
+        PRIORITIES={PRIORITIES}
+        CATEGORIES={CATEGORIES}
       />
 
       <FilterBar
