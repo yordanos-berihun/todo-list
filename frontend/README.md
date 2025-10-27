@@ -52,5 +52,3 @@ A modern, feature-rich todo list application built with React and Vite. Manage y
 
 ### Installation
 
-1. **Clone the repository**
-git clone https://github.com/yor/todo-app.git
