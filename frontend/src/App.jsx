@@ -33,10 +33,8 @@ export default function App() {
   const [selectMode, setSelectMode] = useState(false);
 
   // Load todos from localStorage
-  const [todos, setTodos] = useState(() => {
-    const saved = localStorage.getItem('todos');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [todos, setTodos] = useState([]);
+
 
   // UI state for new/edit todo fields
   const [input, setInput] = useState("");
@@ -51,8 +49,17 @@ export default function App() {
 
   // Persist todos after every change
   useEffect(() => {
-    localStorage.setItem('todos', JSON.stringify(todos));
-  }, [todos]);
+    async function fetchTodos() {
+      try {
+        const res = await fetch('http://localhost:5000/api/todos');
+        const data = await res.json();
+        setTodos(data);
+      } catch (error) {
+        console.error("Error fetching todos:", error);
+      }
+    }
+    fetchTodos();
+  }, []);
 
   // Persist dark mode preference
   useEffect(() => {
@@ -65,20 +72,40 @@ export default function App() {
   }
 
   // Add new todo
-  function addTodo() {
-    if (!input.trim()) return;
-    setTodos([...todos, {
-      text: input,
-      done: false,
-      dueDate,
-      priority,
-      category
-    }]);
-    setInput("");
-    setDueDate("");
-    setPriority(PRIORITIES[1]);
-    setCategory(CATEGORIES[0]);
+  async function addTodo() {
+  if (!input.trim()) return;
+
+  // Build the new todo object to match your backend fields
+  const newTodo = {
+    text: input,
+    completed: false,      // Use 'completed' instead of 'done' for MongoDB backend compatibility
+    dueDate,
+    priority,
+    category
+  };
+
+  try {
+    // Send POST request to backend to save todo in database
+    const res = await fetch('http://localhost:5000/api/todos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newTodo)
+    });
+    const created = await res.json();
+
+    // Add the database-saved todo to your state array (has _id and correct fields)
+    setTodos([...todos, created]);
+  } catch (error) {
+    console.error('Failed to add todo:', error);
   }
+
+  // Reset the input fields
+  setInput("");
+  setDueDate("");
+  setPriority(PRIORITIES[1]);
+  setCategory(CATEGORIES[0]);
+}
+
 
   // Start editing
   function editTodo(idx) {
@@ -90,42 +117,90 @@ export default function App() {
   }
 
   // Save changes
-  function saveEdit(idx) {
-    if (!input.trim()) return;
-    setTodos(todos.map((todo, i) =>
-      i === idx
-        ? { ...todo, text: input, dueDate, priority, category }
-        : todo
-    ));
-    setEditingIdx(null);
-    setInput("");
-    setDueDate("");
-    setPriority(PRIORITIES[1]);
-    setCategory(CATEGORIES[0]);
+  async function saveEdit(idx) {
+  if (!input.trim()) return;
+
+  // Find the todo to edit (by index)
+  const todoToEdit = todos[idx];
+  // Build updated data
+  const updatedTodo = {
+    ...todoToEdit,
+    text: input,
+    dueDate,
+    priority,
+    category,
+  };
+
+  try {
+    // PUT request to backend
+    const res = await fetch(`http://localhost:5000/api/todos/${todoToEdit._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedTodo),
+    });
+    const result = await res.json();
+
+    // Update local state with backend result
+    setTodos(todos.map((t, i) => (i === idx ? result : t)));
+  } catch (err) {
+    console.error('Failed to edit todo:', err);
   }
 
+  setEditingIdx(null);
+  setInput("");
+  setDueDate("");
+  setPriority(PRIORITIES[1]);
+  setCategory(CATEGORIES[0]);
+}
+
+
   // Toggle Done/Undone
-  function toggleDone(idx) {
-    setTodos(todos.map((todo, i) =>
-      i === idx ? { ...todo, done: !todo.done } : todo
-    ));
+  async function toggleDone(idx) {
+    const todoToToggle = todos[idx];
+    const updatedTodo = { ...todoToToggle, done: !todoToToggle.done };
+
+    try {
+      const res = await fetch(`http://localhost:5000/api/todos/${todoToToggle._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedTodo),
+      });
+      const result = await res.json();
+
+      // Update local state with backend result
+      setTodos(todos.map((t, i) => (i === idx ? result : t)));
+    } catch (err) {
+      console.error('Failed to toggle todo:', err);
+    }
   }
 
   // Remove a todo
-  function removeTodo(idx) {
+async function removeTodo(idx) {
+  const todoToDelete = todos[idx];
+
+  try {
+    await fetch(`http://localhost:5000/api/todos/${todoToDelete._id}`, {
+      method: 'DELETE',
+    });
     setTodos(todos.filter((_, i) => i !== idx));
-    setEditingIdx(null);
-    setInput("");
-    setDueDate("");
-    setPriority(PRIORITIES[1]);
-    setCategory(CATEGORIES[0]);
+  } catch (err) {
+    console.error('Failed to delete todo:', err);
   }
 
+  setEditingIdx(null);
+  setInput("");
+  setDueDate("");
+  setPriority(PRIORITIES[1]);
+  setCategory(CATEGORIES[0]);
+}
+
+
   // Filter logic: by search, and category if set
-  const filteredTodos = todos.filter(todo =>
-    todo.text.toLowerCase().includes(search.toLowerCase()) &&
-    (filterCategory === "" || todo.category === filterCategory)
-  );
+const filteredTodos = todos.filter(todo =>
+  todo.text && todo.text.toLowerCase().includes(search.toLowerCase()) &&
+  (filterCategory === "" || todo.category === filterCategory)
+);
+
 
   // ✅ Sorting logic - sort FILTERED todos
   let sortedTodos = [...filteredTodos];
